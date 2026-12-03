@@ -1,0 +1,250 @@
+# **Program 10: React Router DOM with Multiple Pages**
+
+## **Step 1: Create React project**
+
+Open VS Code terminal (`Ctrl + ~`).
+
+```
+npx create-react-app program10
+cd program10
+npm install react-router-dom
+```
+
+## **Step 2: Create folder structure**
+
+Inside `src`, create a folder named `pages` and create three files.
+
+```
+src
+│
+├── pages
+│   ├── Home.js
+│   ├── About.js
+│   └── Contact.js
+│
+├── App.js
+├── App.css
+└── index.js
+```
+
+## **Step 3: Write the code**
+
+**1. Home.js** (`src/pages/Home.js`)
+
+```
+import React from 'react';
+
+function Home() {
+    return (
+        <div className="page">
+            <h1>Home Page</h1>
+            <p>Welcome to the homepage of our application!</p>
+        </div>
+    );
+}
+
+export default Home;
+```
+
+**2. About.js** (`src/pages/About.js`)
+
+```
+import React from 'react';
+
+function About() {
+    return (
+        <div className="page">
+            <h1>About Us</h1>
+            <p>This is the about page, where you can learn more about us.</p>
+        </div>
+    );
+}
+
+export default About;
+```
+
+**3. Contact.js** (`src/pages/Contact.js`)
+
+```
+import React from 'react';
+import { useNavigate } from 'react-router-dom';
+
+function Contact() {
+    const navigate = useNavigate();
+
+    return (
+        <div className="page">
+            <h1>Contact Page</h1>
+            <p>Get in touch with us through this contact page.</p>
+
+            <button onClick={() => navigate('/')}>
+                Go to Home
+            </button>
+        </div>
+    );
+}
+
+export default Contact;
+```
+
+**4. App.js** (`src/App.js`)
+
+```
+import React from 'react';
+import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
+
+import Home from './pages/Home';
+import About from './pages/About';
+import Contact from './pages/Contact';
+
+import './App.css';
+
+function App() {
+    return (
+        <BrowserRouter>
+            <div className="App">
+
+                <nav>
+                    <h2>My Application</h2>
+
+                    <ul>
+                        <li><Link to="/">Home</Link></li>
+                        <li><Link to="/about">About</Link></li>
+                        <li><Link to="/contact">Contact</Link></li>
+                    </ul>
+                </nav>
+
+                <main>
+                    <Routes>
+                        <Route path="/" element={<Home />} />
+                        <Route path="/about" element={<About />} />
+                        <Route path="/contact" element={<Contact />} />
+                    </Routes>
+                </main>
+
+            </div>
+        </BrowserRouter>
+    );
+}
+
+export default App;
+```
+
+**5. App.css** (`src/App.css`)
+
+```
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #fdf6f9;
+    font-family: Arial, sans-serif;
+    color: #55516b;
+}
+
+.App {
+    min-height: 100vh;
+}
+
+nav {
+    background-color: #eadcf8;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav h2 {
+    color: #71618e;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #655b7d;
+    font-size: 16px;
+    padding: 8px 14px;
+    border-radius: 20px;
+}
+
+nav a:hover {
+    background-color: #d5c5ee;
+    color: #51436e;
+}
+
+main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 75vh;
+    padding: 20px;
+}
+
+.page {
+    background-color: #ffffff;
+    width: 80%;
+    max-width: 650px;
+    padding: 65px 30px;
+    text-align: center;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px #e9dce9;
+}
+
+.page h1 {
+    color: #9b80b8;
+    margin-bottom: 20px;
+}
+
+.page p {
+    color: #777386;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.page button {
+    background-color: #d9c8ee;
+    color: #65527f;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 20px;
+    margin-top: 25px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.page button:hover {
+    background-color: #bfa8df;
+    color: white;
+}
+```
+
+**6. index.js** (`src/index.js`)
+
+```
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import App from './App';
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+    <App />
+);
+```
+
+## **Step 4: Run the program**
+
+In VS Code terminal:
+
+```
+npm start
+```
+
+Open `http://localhost:3000` in your browser.
