@@ -1,0 +1,140 @@
+import React from 'react';
+import './App.css';
+
+const data = [
+  {slno:1, name:'Stud1', usn:'rvce1', tmarks:150},
+  {slno:2, name:'Stud2', usn:'rvce2', tmarks:145}
+];
+
+class StudentRow extends React.Component {
+  render() {
+    let s = this.props.s;
+    return <tr>
+      <td>{s.slno}</td>
+      <td>{s.name}</td>
+      <td>{s.usn}</td>
+      <td>{s.tmarks}</td>
+      <td><button onClick={() => this.props.del(s.slno)}>Delete</button></td>
+    </tr>;
+  }
+}
+
+class StudentsTable extends React.Component {
+  render() {
+    return <table border="1">
+      <thead>
+        <tr>
+          <th>Sl No</th><th>Name</th><th>USN</th>
+          <th>Marks</th><th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {this.props.students.map(s =>
+          <StudentRow key={s.slno} s={s} del={this.props.del} />
+        )}
+      </tbody>
+    </table>;
+  }
+}
+
+class StudentForm extends React.Component {
+  render() {
+    return <form onSubmit={e => {
+      e.preventDefault();
+      this.props.add({
+        name:e.target.name.value,
+        usn:e.target.usn.value,
+        tmarks:e.target.marks.value
+      });
+      e.target.reset();
+    }}>
+      <input name="name" placeholder="Name" required />
+      <input name="usn" placeholder="USN" required />
+      <input name="marks" type="number" placeholder="Marks" required />
+      <button>Add Student</button>
+    </form>;
+  }
+}
+
+class StudentList extends React.Component {
+  state = {students:[]};
+
+  componentDidMount() {
+    this.setState({students:data});
+  }
+
+  add = s => {
+    this.setState({
+      students:[...this.state.students,
+        {...s, slno:this.state.students.length+1}]
+    });
+  };
+
+  del = id => {
+    this.setState({
+      students:this.state.students.filter(s => s.slno !== id)
+    });
+  };
+
+  render() {
+    return <div>
+      <h2>Student Registration Portal</h2>
+      <StudentForm add={this.add} />
+      <StudentsTable students={this.state.students} del={this.del} />
+    </div>;
+  }
+}
+
+export default StudentList;
+
+
+
+
+
+
+
+
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import StudentList from './Student';
+import './index.css';
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <StudentList />
+);
+
+
+
+
+
+
+
+body {
+  font-family: Arial;
+  margin: 30px;
+}
+
+h2 {
+  color: black;
+}
+
+input {
+  padding: 8px;
+  margin: 5px;
+}
+
+button {
+  padding: 8px;
+  margin: 5px;
+  background: lightgray;
+  border: 1px solid black;
+}
+
+table {
+  margin-top: 20px;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 10px;
+}
